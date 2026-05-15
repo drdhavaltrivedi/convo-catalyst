@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/website/$1" }
+  ],
+  "cleanUrls": true
+}
