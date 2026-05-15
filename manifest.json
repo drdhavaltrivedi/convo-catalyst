@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "ConvoCatalyst",
+  "version": "1.0.0",
+  "description": "Improve and continue conversations on Google Meet and Zoom with AI nudges.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://*.zoom.us/*",
+    "https://teams.microsoft.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open ConvoCatalyst",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content/meet.js"]
+    },
+    {
+      "matches": ["https://*.zoom.us/*"],
+      "js": ["content/zoom.js"]
+    },
+    {
+      "matches": ["https://teams.microsoft.com/*"],
+      "js": ["content/teams.js"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

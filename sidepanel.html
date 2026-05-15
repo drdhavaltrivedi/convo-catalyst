@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConvoCatalyst</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo">
+        <img src="icons/icon48.png" alt="ConvoCatalyst Logo" class="logo-img">
+        <h1>ConvoCatalyst</h1>
+      </div>
+      <div class="header-actions">
+        <button id="toggle-settings" class="icon-btn">⚙️</button>
+        <div class="status-indicator">
+          <span class="dot"></span>
+          <span class="status-text">Live</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="settings-panel" class="settings-panel hidden">
+      <h3>Settings</h3>
+      <div class="input-group">
+        <label for="gemini-key">Gemini API Key</label>
+        <input type="password" id="gemini-key" placeholder="Enter API Key">
+      </div>
+      <div class="input-group">
+        <label for="system-prompt">System Prompt / Skillset</label>
+        <select id="prompt-preset">
+          <option value="custom">Custom</option>
+          <option value="ceo">CEO (Strategic Questions)</option>
+          <option value="product">Product Strategist (Requirements)</option>
+          <option value="claude">Claude "Expert" Mode</option>
+        </select>
+        <textarea id="system-prompt" rows="4" placeholder="AI instructions..."></textarea>
+      </div>
+      <div class="input-group checkbox-group">
+        <input type="checkbox" id="auto-pilot" checked>
+        <label for="auto-pilot">Auto-Pilot (Auto-generate suggestions on silence)</label>
+      </div>
+      <button id="save-settings" class="secondary-btn">Save Settings</button>
+    </div>
+
+    <main>
+      <section id="ai-nudges" class="section">
+        <div class="section-header clickable" data-target="nudges-container">
+          <h2>AI Nudges</h2>
+          <div class="header-btns">
+            <span class="badge">Experimental</span>
+            <button class="icon-btn collapse-btn">▼</button>
+          </div>
+        </div>
+        <div id="nudges-container" class="scroll-container resizable">
+          <!-- Nudges will be injected here -->
+          <div class="nudge-placeholder">
+            Waiting for conversation to start...
+          </div>
+        </div>
+      </section>
+
+      <section id="live-transcript" class="section">
+        <div class="section-header clickable" data-target="transcript-container">
+          <h2>Transcript</h2>
+          <div class="header-btns">
+            <button id="download-transcript" class="icon-btn" title="Download">📥</button>
+            <button id="clear-transcript" class="icon-btn" title="Clear">🗑️</button>
+            <button class="icon-btn collapse-btn">▼</button>
+          </div>
+        </div>
+        <div class="search-box">
+          <input type="text" id="transcript-search" placeholder="Search conversation...">
+        </div>
+        <div id="transcript-container" class="scroll-container resizable">
+          <!-- Captions will be injected here -->
+        </div>
+      </section>
+
+      <section id="action-items" class="section">
+        <div class="section-header clickable" data-target="actions-list-container">
+          <h2>Action Items</h2>
+          <button class="icon-btn collapse-btn">▼</button>
+        </div>
+        <div id="actions-list-container" class="scroll-container resizable">
+          <ul id="actions-list">
+            <li class="empty-state">No actions detected yet.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <button id="generate-followup" class="primary-btn">
+        <span class="btn-icon">💬</span>
+        Generate Continue Prompt
+      </button>
+    </footer>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

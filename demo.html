@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ConvoCatalyst Demo</title>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; display: flex; gap: 20px; padding: 20px; }
+        iframe { width: 400px; height: 600px; border: 1px solid #333; border-radius: 8px; }
+        .controls { flex: 1; }
+        input, button { padding: 10px; margin: 5px; border-radius: 4px; border: 1px solid #444; background: #222; color: white; }
+        button { cursor: pointer; background: #6366f1; border: none; }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <h1>ConvoCatalyst Demo Bench</h1>
+        <p>Simulate meeting captions to see how the extension reacts.</p>
+        <input type="text" id="speaker" placeholder="Speaker Name" value="Jane Doe">
+        <input type="text" id="text" placeholder="Caption text..." style="width: 300px;">
+        <button onclick="sendCaption()">Send Caption</button>
+        <hr>
+        <h3>Presets:</h3>
+        <button onclick="simulate('John', 'I will follow up on the design specs by Monday.')">Action Item</button>
+        <button onclick="simulate('Sarah', 'What are our thoughts on the budget for Q3?')">Question</button>
+        <button onclick="simulate('Jane', 'The migration to Manifest V3 is nearly complete.')">Update</button>
+    </div>
+    
+    <iframe src="sidepanel.html" id="sidepanel"></iframe>
+
+    <script>
+        function sendCaption() {
+            const speaker = document.getElementById('speaker').value;
+            const text = document.getElementById('text').value;
+            if(!text) return;
+            
+            const frame = document.getElementById('sidepanel');
+            frame.contentWindow.addTranscriptEntry(speaker, text);
+            frame.contentWindow.processForAI(text);
+            document.getElementById('text').value = '';
+        }
+
+        function simulate(speaker, text) {
+            document.getElementById('speaker').value = speaker;
+            document.getElementById('text').value = text;
+            sendCaption();
+        }
+    </script>
+</body>
+</html>
