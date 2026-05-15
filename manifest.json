@@ -3,6 +3,7 @@
   "name": "ConvoCatalyst",
   "version": "1.0.0",
   "description": "Improve and continue conversations on Google Meet and Zoom with AI nudges.",
+  "homepage_url": "https://convocatalyst.ai",
   "permissions": [
     "sidePanel",
     "storage",
