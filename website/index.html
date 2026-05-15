@@ -3,17 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ConvoCatalyst - AI Strategic Meeting Assistant</title>
+    <title>ConvoCatalyst | AI Meeting Assistant for Google Meet & Zoom</title>
+    <meta name="description" content="Boost your meeting productivity with ConvoCatalyst. Real-time AI nudges, transcript capture, and strategic requirement gathering for professional teams.">
+    <meta name="keywords" content="AI meeting assistant, Google Meet extension, Zoom transcript, requirement gathering AI, strategic conversation assistant">
+    
+    <!-- SEO & Social Media -->
+    <meta property="og:title" content="ConvoCatalyst | AI Strategic Meeting Assistant">
+    <meta property="og:description" content="Real-time AI strategic nudges for your professional calls. Transform conversations into outcomes.">
+    <meta property="og:image" content="https://convo-catalyst.vercel.app/icons/icon128.png">
+    <meta property="og:url" content="https://convo-catalyst.vercel.app">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- AEO Optimization (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ConvoCatalyst",
+      "operatingSystem": "ChromeOS, Windows, macOS",
+      "applicationCategory": "BusinessApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "AI-powered Chrome extension for real-time meeting transcripts and strategic conversation nudges."
+    }
+    </script>
+
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 </head>
 <body>
     <nav>
-        <div class="logo">✨ ConvoCatalyst</div>
+        <div class="logo">
+            <img src="icons/icon48.png" alt="ConvoCatalyst Logo">
+            <span>ConvoCatalyst</span>
+        </div>
         <div class="links">
             <a href="#features">Features</a>
             <a href="privacy.html">Privacy</a>
-            <a href="#" class="nav-btn">Install Now</a>
+            <a href="https://github.com/drdhavaltrivedi/convo-catalyst" class="nav-btn">View on GitHub</a>
         </div>
     </nav>
 
@@ -29,18 +60,24 @@
     </header>
 
     <section id="features" class="features">
-        <div class="feature-card">
-            <div class="icon">🧠</div>
+        <div class="feature-card" data-aos="fade-up">
+            <div class="icon-svg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brain-circuit"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .52 8.105 4 4 0 0 0 5.207 5.02 3 3 0 1 0 5.997-.124 4 4 0 0 0 2.526-5.77 4 4 0 0 0-.52-8.105 4 4 0 0 0-5.207-5.02z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 1 0 12 5"/><path d="M12 19a4.5 4.5 0 0 0-3 4"/><path d="M17.997 18.875A3 3 0 1 0 12 19"/></svg>
+            </div>
             <h3>Deep Context AI</h3>
             <p>Understands the last 20 messages to provide memory-aware strategic nudges.</p>
         </div>
-        <div class="feature-card">
-            <div class="icon">⚖️</div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="icon-svg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-2"><path d="M14 19a6 6 0 0 0-12 0"/><circle cx="8" cy="9" r="4"/><path d="M22 19a6 6 0 0 0-6-6 4 4 0 1 0 0-8"/></svg>
+            </div>
             <h3>Role Presets</h3>
             <p>Switch between CEO, Product Strategist, or Claude mode instantly.</p>
         </div>
-        <div class="feature-card">
-            <div class="icon">📝</div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="icon-svg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-square-2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 11 3 3L22 4"/></svg>
+            </div>
             <h3>Smart Actions</h3>
             <p>Auto-detects and tracks tasks with interactive checkboxes.</p>
         </div>
@@ -53,7 +90,15 @@
     </section>
 
     <footer>
-        <p>&copy; 2026 ConvoCatalyst. All rights reserved.</p>
+        <p>&copy; 2026 ConvoCatalyst. Empowering strategic conversations globally.</p>
     </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 800,
+        once: true,
+      });
+    </script>
 </body>
 </html>

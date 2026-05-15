@@ -25,7 +25,19 @@ nav {
   top: 0;
 }
 
-.logo { font-weight: 800; font-size: 1.5rem; }
+.logo { 
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800; 
+  font-size: 1.5rem; 
+}
+
+.logo img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
 .links { display: flex; gap: 2rem; align-items: center; }
 .links a { color: var(--text); text-decoration: none; font-weight: 500; opacity: 0.8; transition: opacity 0.2s; }
 .links a:hover { opacity: 1; }
@@ -103,16 +115,24 @@ nav {
 }
 
 .feature-card {
-  background: rgba(255, 255, 255, 0.03);
-  padding: 3rem 2rem;
-  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 3rem 2.5rem;
+  border-radius: 32px;
   border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: border-color 0.3s;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.feature-card:hover { border-color: var(--accent); }
+.feature-card:hover { 
+  border-color: var(--accent); 
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.05);
+}
 
-.feature-card .icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+.icon-svg { 
+  color: var(--accent-light);
+  margin-bottom: 2rem; 
+  display: flex;
+}
 .feature-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
 .feature-card p { opacity: 0.7; }
 
